@@ -51,6 +51,7 @@ describe('resource users', () => {
         {
           project_ids: ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
           email: 'dev@stainless.com',
+          role: 'viewer_v2',
           role_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
           user_id: 'user_id',
         },
