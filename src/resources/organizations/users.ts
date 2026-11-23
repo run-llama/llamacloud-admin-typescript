@@ -178,6 +178,11 @@ export namespace UserAddParams {
     email?: string | null;
 
     /**
+     * The role to give the user, by name. Set this or `role_id`, not both.
+     */
+    role?: 'admin' | 'viewer_v2' | null;
+
+    /**
      * The role ID to assign to the user.
      */
     role_id?: string | null;
