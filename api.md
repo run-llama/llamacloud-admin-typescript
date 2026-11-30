@@ -26,6 +26,7 @@ Types:
 - <code><a href="./src/resources/organizations/users.ts">UserListMembersResponse</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserListProjectsResponse</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserRemoveFromProjectResponse</a></code>
+- <code><a href="./src/resources/organizations/users.ts">UserSetAccessResponse</a></code>
 
 Methods:
 
@@ -36,6 +37,7 @@ Methods:
 - <code title="get /api/v1/organizations/{organization_id}/users">client.organizations.users.<a href="./src/resources/organizations/users.ts">listMembers</a>(organizationID) -> UserListMembersResponse</code>
 - <code title="get /api/v1/organizations/{organization_id}/users/{user_id}/projects">client.organizations.users.<a href="./src/resources/organizations/users.ts">listProjects</a>(userID, { ...params }) -> UserListProjectsResponse</code>
 - <code title="delete /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}">client.organizations.users.<a href="./src/resources/organizations/users.ts">removeFromProject</a>(projectID, { ...params }) -> unknown</code>
+- <code title="put /api/v2/organizations/{organization_id}/users/{user_id}/access">client.organizations.users.<a href="./src/resources/organizations/users.ts">setAccess</a>(userID, { ...params }) -> UserSetAccessResponse</code>
 
 ## Roles
 
@@ -46,6 +48,30 @@ Types:
 Methods:
 
 - <code title="get /api/v1/organizations/{organization_id}/roles">client.organizations.roles.<a href="./src/resources/organizations/roles.ts">list</a>(organizationID) -> RoleListResponse</code>
+
+## Grants
+
+Types:
+
+- <code><a href="./src/resources/organizations/grants.ts">Grant</a></code>
+
+Methods:
+
+- <code title="post /api/v2/organizations/{organization_id}/grants">client.organizations.grants.<a href="./src/resources/organizations/grants.ts">create</a>(organizationID, { ...params }) -> Grant</code>
+- <code title="put /api/v2/organizations/{organization_id}/grants/{grant_id}">client.organizations.grants.<a href="./src/resources/organizations/grants.ts">update</a>(grantID, { ...params }) -> Grant</code>
+- <code title="get /api/v2/organizations/{organization_id}/grants">client.organizations.grants.<a href="./src/resources/organizations/grants.ts">list</a>(organizationID, { ...params }) -> GrantsPaginatedCursor</code>
+- <code title="delete /api/v2/organizations/{organization_id}/grants/{grant_id}">client.organizations.grants.<a href="./src/resources/organizations/grants.ts">delete</a>(grantID, { ...params }) -> void</code>
+
+# Roles
+
+Types:
+
+- <code><a href="./src/resources/roles.ts">RoleDefinition</a></code>
+- <code><a href="./src/resources/roles.ts">RoleListResponse</a></code>
+
+Methods:
+
+- <code title="get /api/v2/roles">client.roles.<a href="./src/resources/roles.ts">list</a>() -> RoleListResponse</code>
 
 # Projects
 
