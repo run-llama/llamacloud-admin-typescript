@@ -9,6 +9,11 @@ import { path } from '../../internal/utils/path';
 export class Roles extends APIResource {
   /**
    * List all roles in an organization.
+   *
+   * Deprecated: use `GET /api/v2/roles`, which names each role per scope with its
+   * permissions. Grants take role names, so no role id is needed.
+   *
+   * @deprecated
    */
   list(organizationID: string, options?: RequestOptions): APIPromise<RoleListResponse> {
     return this._client.get(path`/api/v1/organizations/${organizationID}/roles`, options);
