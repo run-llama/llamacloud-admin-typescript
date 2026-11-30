@@ -29,12 +29,12 @@ export {
 export { Roles, type RoleListResponse } from './roles';
 export {
   Users,
+  type MemberAccess,
   type UserAddResponse,
   type UserAddToProjectResponse,
   type UserListMembersResponse,
   type UserListProjectsResponse,
   type UserRemoveFromProjectResponse,
-  type UserSetAccessResponse,
   type UserDeleteParams,
   type UserAddParams,
   type UserAddToProjectParams,

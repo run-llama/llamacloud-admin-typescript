@@ -21,12 +21,12 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/organizations/users.ts">MemberAccess</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserAddResponse</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserAddToProjectResponse</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserListMembersResponse</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserListProjectsResponse</a></code>
 - <code><a href="./src/resources/organizations/users.ts">UserRemoveFromProjectResponse</a></code>
-- <code><a href="./src/resources/organizations/users.ts">UserSetAccessResponse</a></code>
 
 Methods:
 
@@ -37,7 +37,7 @@ Methods:
 - <code title="get /api/v1/organizations/{organization_id}/users">client.organizations.users.<a href="./src/resources/organizations/users.ts">listMembers</a>(organizationID) -> UserListMembersResponse</code>
 - <code title="get /api/v1/organizations/{organization_id}/users/{user_id}/projects">client.organizations.users.<a href="./src/resources/organizations/users.ts">listProjects</a>(userID, { ...params }) -> UserListProjectsResponse</code>
 - <code title="delete /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}">client.organizations.users.<a href="./src/resources/organizations/users.ts">removeFromProject</a>(projectID, { ...params }) -> unknown</code>
-- <code title="put /api/v2/organizations/{organization_id}/users/{user_id}/access">client.organizations.users.<a href="./src/resources/organizations/users.ts">setAccess</a>(userID, { ...params }) -> UserSetAccessResponse</code>
+- <code title="put /api/v2/organizations/{organization_id}/users/{user_id}/access">client.organizations.users.<a href="./src/resources/organizations/users.ts">setAccess</a>(userID, { ...params }) -> MemberAccess</code>
 
 ## Roles
 

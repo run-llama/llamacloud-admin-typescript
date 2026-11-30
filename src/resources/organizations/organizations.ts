@@ -19,6 +19,7 @@ import * as RolesAPI from './roles';
 import { RoleListResponse, Roles } from './roles';
 import * as UsersAPI from './users';
 import {
+  MemberAccess,
   UserAddParams,
   UserAddResponse,
   UserAddToProjectParams,
@@ -31,7 +32,6 @@ import {
   UserRemoveFromProjectParams,
   UserRemoveFromProjectResponse,
   UserSetAccessParams,
-  UserSetAccessResponse,
   Users,
 } from './users';
 import { APIPromise } from '../../core/api-promise';
@@ -602,12 +602,12 @@ export declare namespace Organizations {
 
   export {
     Users as Users,
+    type MemberAccess as MemberAccess,
     type UserAddResponse as UserAddResponse,
     type UserAddToProjectResponse as UserAddToProjectResponse,
     type UserListMembersResponse as UserListMembersResponse,
     type UserListProjectsResponse as UserListProjectsResponse,
     type UserRemoveFromProjectResponse as UserRemoveFromProjectResponse,
-    type UserSetAccessResponse as UserSetAccessResponse,
     type UserDeleteParams as UserDeleteParams,
     type UserAddParams as UserAddParams,
     type UserAddToProjectParams as UserAddToProjectParams,

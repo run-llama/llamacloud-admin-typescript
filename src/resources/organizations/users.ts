@@ -160,25 +160,34 @@ export class Users extends APIResource {
    *
    * @example
    * ```ts
-   * const response = await client.organizations.users.setAccess(
-   *   'user_id',
-   *   {
+   * const memberAccess =
+   *   await client.organizations.users.setAccess('user_id', {
    *     organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
-   *   },
-   * );
+   *   });
    * ```
    */
-  setAccess(
-    userID: string,
-    params: UserSetAccessParams,
-    options?: RequestOptions,
-  ): APIPromise<UserSetAccessResponse> {
+  setAccess(userID: string, params: UserSetAccessParams, options?: RequestOptions): APIPromise<MemberAccess> {
     const { organization_id, ...body } = params;
     return this._client.put(path`/api/v2/organizations/${organization_id}/users/${userID}/access`, {
       body,
       ...options,
     });
   }
+}
+
+/**
+ * The grants a member holds in an organization after their access was set.
+ */
+export interface MemberAccess {
+  /**
+   * The member's grants, newest first.
+   */
+  grants: Array<GrantsAPI.Grant>;
+
+  /**
+   * The member's user ID.
+   */
+  user_id: string;
 }
 
 export type UserAddResponse = Array<OrganizationsAPI.OrganizationMember>;
@@ -224,21 +233,6 @@ export namespace UserListProjectsResponse {
 }
 
 export type UserRemoveFromProjectResponse = unknown;
-
-/**
- * The grants a member holds in an organization after their access was set.
- */
-export interface UserSetAccessResponse {
-  /**
-   * The member's grants, newest first.
-   */
-  grants: Array<GrantsAPI.Grant>;
-
-  /**
-   * The member's user ID.
-   */
-  user_id: string;
-}
 
 export interface UserDeleteParams {
   /**
@@ -370,12 +364,12 @@ export namespace UserSetAccessParams {
 
 export declare namespace Users {
   export {
+    type MemberAccess as MemberAccess,
     type UserAddResponse as UserAddResponse,
     type UserAddToProjectResponse as UserAddToProjectResponse,
     type UserListMembersResponse as UserListMembersResponse,
     type UserListProjectsResponse as UserListProjectsResponse,
     type UserRemoveFromProjectResponse as UserRemoveFromProjectResponse,
-    type UserSetAccessResponse as UserSetAccessResponse,
     type UserDeleteParams as UserDeleteParams,
     type UserAddParams as UserAddParams,
     type UserAddToProjectParams as UserAddToProjectParams,
