@@ -1,10 +1,25 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as GrantsAPI from './grants';
+import {
+  Grant,
+  GrantCreateParams,
+  GrantDeleteParams,
+  GrantListParams,
+  GrantUpdateParams,
+  Grants,
+  GrantsPaginatedCursor,
+  InvitePrincipal,
+  OrganizationScope,
+  ProjectScope,
+  UserPrincipal,
+} from './grants';
 import * as RolesAPI from './roles';
 import { RoleListResponse, Roles } from './roles';
 import * as UsersAPI from './users';
 import {
+  MemberAccess,
   UserAddParams,
   UserAddResponse,
   UserAddToProjectParams,
@@ -16,6 +31,7 @@ import {
   UserListProjectsResponse,
   UserRemoveFromProjectParams,
   UserRemoveFromProjectResponse,
+  UserSetAccessParams,
   Users,
 } from './users';
 import { APIPromise } from '../../core/api-promise';
@@ -27,9 +43,17 @@ import { path } from '../../internal/utils/path';
 export class Organizations extends APIResource {
   users: UsersAPI.Users = new UsersAPI.Users(this._client);
   roles: RolesAPI.Roles = new RolesAPI.Roles(this._client);
+  grants: GrantsAPI.Grants = new GrantsAPI.Grants(this._client);
 
   /**
    * Create a new organization.
+   *
+   * @example
+   * ```ts
+   * const organization = await client.organizations.create({
+   *   name: 'x',
+   * });
+   * ```
    */
   create(body: OrganizationCreateParams, options?: RequestOptions): APIPromise<Organization> {
     return this._client.post('/api/v2/organizations', { body, ...options });
@@ -37,6 +61,14 @@ export class Organizations extends APIResource {
 
   /**
    * Update an existing organization.
+   *
+   * @example
+   * ```ts
+   * const organization = await client.organizations.update(
+   *   '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *   { name: 'x' },
+   * );
+   * ```
    */
   update(
     organizationID: string,
@@ -48,6 +80,14 @@ export class Organizations extends APIResource {
 
   /**
    * List organizations the current user can access.
+   *
+   * @example
+   * ```ts
+   * // Automatically fetches more pages as needed.
+   * for await (const organization of client.organizations.list()) {
+   *   // ...
+   * }
+   * ```
    */
   list(
     query: OrganizationListParams | null | undefined = {},
@@ -61,6 +101,13 @@ export class Organizations extends APIResource {
 
   /**
    * Delete an organization by ID.
+   *
+   * @example
+   * ```ts
+   * await client.organizations.delete(
+   *   '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   * );
+   * ```
    */
   delete(organizationID: string, options?: RequestOptions): APIPromise<void> {
     return this._client.delete(path`/api/v2/organizations/${organizationID}`, {
@@ -71,6 +118,13 @@ export class Organizations extends APIResource {
 
   /**
    * Get an organization by ID.
+   *
+   * @example
+   * ```ts
+   * const organization = await client.organizations.get(
+   *   '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   * );
+   * ```
    */
   get(organizationID: string, options?: RequestOptions): APIPromise<Organization> {
     return this._client.get(path`/api/v2/organizations/${organizationID}`, options);
@@ -80,6 +134,13 @@ export class Organizations extends APIResource {
    * Get usage for a specific organization. Pass `include=offers` to also compute
    * upgrade-offer eligibility, and `include=payment_failures` to also list the
    * plan's newest active payment failures.
+   *
+   * @example
+   * ```ts
+   * const usageAndPlan = await client.organizations.getUsage(
+   *   '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   * );
+   * ```
    */
   getUsage(
     organizationID: string,
@@ -523,6 +584,7 @@ export interface OrganizationGetUsageParams {
 
 Organizations.Users = Users;
 Organizations.Roles = Roles;
+Organizations.Grants = Grants;
 
 export declare namespace Organizations {
   export {
@@ -540,6 +602,7 @@ export declare namespace Organizations {
 
   export {
     Users as Users,
+    type MemberAccess as MemberAccess,
     type UserAddResponse as UserAddResponse,
     type UserAddToProjectResponse as UserAddToProjectResponse,
     type UserListMembersResponse as UserListMembersResponse,
@@ -551,7 +614,22 @@ export declare namespace Organizations {
     type UserAssignRoleParams as UserAssignRoleParams,
     type UserListProjectsParams as UserListProjectsParams,
     type UserRemoveFromProjectParams as UserRemoveFromProjectParams,
+    type UserSetAccessParams as UserSetAccessParams,
   };
 
   export { Roles as Roles, type RoleListResponse as RoleListResponse };
+
+  export {
+    Grants as Grants,
+    type Grant as Grant,
+    type InvitePrincipal as InvitePrincipal,
+    type OrganizationScope as OrganizationScope,
+    type ProjectScope as ProjectScope,
+    type UserPrincipal as UserPrincipal,
+    type GrantsPaginatedCursor as GrantsPaginatedCursor,
+    type GrantCreateParams as GrantCreateParams,
+    type GrantUpdateParams as GrantUpdateParams,
+    type GrantListParams as GrantListParams,
+    type GrantDeleteParams as GrantDeleteParams,
+  };
 }
