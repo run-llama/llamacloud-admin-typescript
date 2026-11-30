@@ -1,6 +1,19 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 export {
+  Grants,
+  type Grant,
+  type InvitePrincipal,
+  type OrganizationScope,
+  type ProjectScope,
+  type UserPrincipal,
+  type GrantCreateParams,
+  type GrantUpdateParams,
+  type GrantListParams,
+  type GrantDeleteParams,
+  type GrantsPaginatedCursor,
+} from './grants';
+export {
   Organizations,
   type Organization,
   type OrganizationMember,
@@ -21,10 +34,12 @@ export {
   type UserListMembersResponse,
   type UserListProjectsResponse,
   type UserRemoveFromProjectResponse,
+  type UserSetAccessResponse,
   type UserDeleteParams,
   type UserAddParams,
   type UserAddToProjectParams,
   type UserAssignRoleParams,
   type UserListProjectsParams,
   type UserRemoveFromProjectParams,
+  type UserSetAccessParams,
 } from './users';

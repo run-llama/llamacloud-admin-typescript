@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as GrantsAPI from './grants';
 import * as OrganizationsAPI from './organizations';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
@@ -10,6 +11,13 @@ import { path } from '../../internal/utils/path';
 export class Users extends APIResource {
   /**
    * Remove users from an organization.
+   *
+   * @example
+   * ```ts
+   * await client.organizations.users.delete('member_user_id', {
+   *   organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   * });
+   * ```
    */
   delete(memberUserID: string, params: UserDeleteParams, options?: RequestOptions): APIPromise<void> {
     const { organization_id, body } = params;
@@ -22,6 +30,23 @@ export class Users extends APIResource {
 
   /**
    * Add a user to an organization.
+   *
+   * @example
+   * ```ts
+   * const organizationMembers =
+   *   await client.organizations.users.add(
+   *     '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *     {
+   *       body: [
+   *         {
+   *           project_ids: [
+   *             '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *           ],
+   *         },
+   *       ],
+   *     },
+   *   );
+   * ```
    */
   add(organizationID: string, params: UserAddParams, options?: RequestOptions): APIPromise<UserAddResponse> {
     const { body } = params;
@@ -125,6 +150,35 @@ export class Users extends APIResource {
       options,
     );
   }
+
+  /**
+   * Set every role a member holds in the organization, replacing the ones they hold
+   * now.
+   *
+   * The changes apply together or not at all. Returns the member's grants
+   * afterwards.
+   *
+   * @example
+   * ```ts
+   * const response = await client.organizations.users.setAccess(
+   *   'user_id',
+   *   {
+   *     organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *   },
+   * );
+   * ```
+   */
+  setAccess(
+    userID: string,
+    params: UserSetAccessParams,
+    options?: RequestOptions,
+  ): APIPromise<UserSetAccessResponse> {
+    const { organization_id, ...body } = params;
+    return this._client.put(path`/api/v2/organizations/${organization_id}/users/${userID}/access`, {
+      body,
+      ...options,
+    });
+  }
 }
 
 export type UserAddResponse = Array<OrganizationsAPI.OrganizationMember>;
@@ -170,6 +224,21 @@ export namespace UserListProjectsResponse {
 }
 
 export type UserRemoveFromProjectResponse = unknown;
+
+/**
+ * The grants a member holds in an organization after their access was set.
+ */
+export interface UserSetAccessResponse {
+  /**
+   * The member's grants, newest first.
+   */
+  grants: Array<GrantsAPI.Grant>;
+
+  /**
+   * The member's user ID.
+   */
+  user_id: string;
+}
 
 export interface UserDeleteParams {
   /**
@@ -264,6 +333,41 @@ export interface UserRemoveFromProjectParams {
   user_id: string;
 }
 
+export interface UserSetAccessParams {
+  /**
+   * Path param
+   */
+  organization_id: string;
+
+  /**
+   * Body param: The member's role on the organization, which covers its projects as
+   * the role allows. Omit it to give project roles only.
+   */
+  organization_role?: 'admin' | 'viewer_v2' | null;
+
+  /**
+   * Body param: The member's role on each project, beside any organization role.
+   */
+  project_roles?: Array<UserSetAccessParams.ProjectRole>;
+}
+
+export namespace UserSetAccessParams {
+  /**
+   * A member's role on one project.
+   */
+  export interface ProjectRole {
+    /**
+     * The project's ID.
+     */
+    project_id: string;
+
+    /**
+     * The role on that project.
+     */
+    role: 'admin' | 'viewer_v2';
+  }
+}
+
 export declare namespace Users {
   export {
     type UserAddResponse as UserAddResponse,
@@ -271,11 +375,13 @@ export declare namespace Users {
     type UserListMembersResponse as UserListMembersResponse,
     type UserListProjectsResponse as UserListProjectsResponse,
     type UserRemoveFromProjectResponse as UserRemoveFromProjectResponse,
+    type UserSetAccessResponse as UserSetAccessResponse,
     type UserDeleteParams as UserDeleteParams,
     type UserAddParams as UserAddParams,
     type UserAddToProjectParams as UserAddToProjectParams,
     type UserAssignRoleParams as UserAssignRoleParams,
     type UserListProjectsParams as UserListProjectsParams,
     type UserRemoveFromProjectParams as UserRemoveFromProjectParams,
+    type UserSetAccessParams as UserSetAccessParams,
   };
 }
