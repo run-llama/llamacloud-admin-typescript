@@ -30,6 +30,14 @@ export class Users extends APIResource {
 
   /**
    * Add a user to a project.
+   *
+   * Deprecated: grant the member a project role with
+   * `POST /api/v2/organizations/{organization_id}/grants`, which takes the role
+   * explicitly. It returns 409 when they already hold a role on the project (change
+   * that grant with `PUT …/grants/{grant_id}`), 404 for someone not yet in the
+   * organization (add them first), and 400 for your own access.
+   *
+   * @deprecated
    */
   addToProject(
     userID: string,
@@ -46,6 +54,16 @@ export class Users extends APIResource {
   /**
    * Assign a role to a user in an organization, optionally limited to some of its
    * projects.
+   *
+   * Deprecated: to change one role, use
+   * `PUT /api/v2/organizations/{organization_id}/grants/{grant_id}` (or
+   * `POST …/grants` on a scope where they hold no role). To set everything a member
+   * holds, use `PUT …/users/{user_id}/access`, which replaces their project roles
+   * too, where this route with no `project_ids` kept them. Both take only `admin`
+   * and `viewer_v2`, and return 404 for someone with no access to the organization
+   * yet (add them first).
+   *
+   * @deprecated
    */
   assignRole(
     organizationID: string,
@@ -88,6 +106,13 @@ export class Users extends APIResource {
 
   /**
    * Remove a user from a project.
+   *
+   * Deprecated: find the member's grant on the project with
+   * `GET /api/v2/organizations/{organization_id}/grants?user_id=…&project_id=…`,
+   * then `DELETE …/grants/{grant_id}`. Deleting a member's last grant returns 409
+   * (remove the member instead), and your own grant returns 400.
+   *
+   * @deprecated
    */
   removeFromProject(
     projectID: string,
@@ -183,7 +208,7 @@ export namespace UserAddParams {
     role?: 'admin' | 'viewer_v2' | null;
 
     /**
-     * The role ID to assign to the user.
+     * The role ID to assign to the user. Deprecated: use `role`, which names the role.
      */
     role_id?: string | null;
 
