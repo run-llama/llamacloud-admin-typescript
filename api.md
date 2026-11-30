@@ -54,6 +54,10 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/organizations/grants.ts">Grant</a></code>
+- <code><a href="./src/resources/organizations/grants.ts">InvitePrincipal</a></code>
+- <code><a href="./src/resources/organizations/grants.ts">OrganizationScope</a></code>
+- <code><a href="./src/resources/organizations/grants.ts">ProjectScope</a></code>
+- <code><a href="./src/resources/organizations/grants.ts">UserPrincipal</a></code>
 
 Methods:
 

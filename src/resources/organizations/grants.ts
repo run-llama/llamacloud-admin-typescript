@@ -117,7 +117,7 @@ export interface Grant {
   /**
    * Who holds the role.
    */
-  principal: Grant.InvitePrincipal | Grant.UserPrincipal;
+  principal: InvitePrincipal | UserPrincipal;
 
   /**
    * The role held.
@@ -127,7 +127,7 @@ export interface Grant {
   /**
    * Where the role is held.
    */
-  scope: Grant.OrganizationScope | Grant.ProjectScope;
+  scope: OrganizationScope | ProjectScope;
 
   /**
    * When the grant last changed.
@@ -135,71 +135,69 @@ export interface Grant {
   updated_at: string;
 }
 
-export namespace Grant {
+/**
+ * A pending invitation that holds a grant until someone accepts it.
+ */
+export interface InvitePrincipal {
   /**
-   * A pending invitation that holds a grant until someone accepts it.
+   * The email address the invitation was sent to.
    */
-  export interface InvitePrincipal {
-    /**
-     * The email address the invitation was sent to.
-     */
-    email: string;
-
-    /**
-     * Always `invite`.
-     */
-    type?: 'invite';
-  }
+  email: string;
 
   /**
-   * A user who holds a grant.
+   * Always `invite`.
    */
-  export interface UserPrincipal {
-    /**
-     * The user's ID.
-     */
-    user_id: string;
+  type?: 'invite';
+}
 
-    /**
-     * The user's email address, when known.
-     */
-    email?: string | null;
-
-    /**
-     * Always `user`.
-     */
-    type?: 'user';
-  }
+/**
+ * A grant held on an organization, which covers its projects as its role allows.
+ */
+export interface OrganizationScope {
+  /**
+   * The organization's ID.
+   */
+  organization_id: string;
 
   /**
-   * A grant held on an organization, which covers its projects as its role allows.
+   * Always `organization`.
    */
-  export interface OrganizationScope {
-    /**
-     * The organization's ID.
-     */
-    organization_id: string;
+  type?: 'organization';
+}
 
-    /**
-     * Always `organization`.
-     */
-    type?: 'organization';
-  }
+/**
+ * A grant held on one project.
+ */
+export interface ProjectScope {
+  /**
+   * The project's ID.
+   */
+  project_id: string;
 
   /**
-   * A grant held on one project.
+   * Always `project`.
    */
-  export interface ProjectScope {
-    /**
-     * The project's ID.
-     */
-    project_id: string;
+  type?: 'project';
+}
 
-    /**
-     * Always `project`.
-     */
-    type?: 'project';
-  }
+/**
+ * A user who holds a grant.
+ */
+export interface UserPrincipal {
+  /**
+   * The user's ID.
+   */
+  user_id: string;
+
+  /**
+   * The user's email address, when known.
+   */
+  email?: string | null;
+
+  /**
+   * Always `user`.
+   */
+  type?: 'user';
 }
 
 export interface GrantCreateParams {
@@ -271,6 +269,10 @@ export interface GrantDeleteParams {
 export declare namespace Grants {
   export {
     type Grant as Grant,
+    type InvitePrincipal as InvitePrincipal,
+    type OrganizationScope as OrganizationScope,
+    type ProjectScope as ProjectScope,
+    type UserPrincipal as UserPrincipal,
     type GrantsPaginatedCursor as GrantsPaginatedCursor,
     type GrantCreateParams as GrantCreateParams,
     type GrantUpdateParams as GrantUpdateParams,

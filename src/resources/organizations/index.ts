@@ -3,6 +3,10 @@
 export {
   Grants,
   type Grant,
+  type InvitePrincipal,
+  type OrganizationScope,
+  type ProjectScope,
+  type UserPrincipal,
   type GrantCreateParams,
   type GrantUpdateParams,
   type GrantListParams,

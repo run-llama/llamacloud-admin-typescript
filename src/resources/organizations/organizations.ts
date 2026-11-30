@@ -10,6 +10,10 @@ import {
   GrantUpdateParams,
   Grants,
   GrantsPaginatedCursor,
+  InvitePrincipal,
+  OrganizationScope,
+  ProjectScope,
+  UserPrincipal,
 } from './grants';
 import * as RolesAPI from './roles';
 import { RoleListResponse, Roles } from './roles';
@@ -618,6 +622,10 @@ export declare namespace Organizations {
   export {
     Grants as Grants,
     type Grant as Grant,
+    type InvitePrincipal as InvitePrincipal,
+    type OrganizationScope as OrganizationScope,
+    type ProjectScope as ProjectScope,
+    type UserPrincipal as UserPrincipal,
     type GrantsPaginatedCursor as GrantsPaginatedCursor,
     type GrantCreateParams as GrantCreateParams,
     type GrantUpdateParams as GrantUpdateParams,
