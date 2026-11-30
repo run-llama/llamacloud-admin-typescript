@@ -58,6 +58,7 @@ import {
   QuotaManagementDeleteParams,
   QuotaManagementListParams,
 } from './resources/quota-management';
+import { RoleDefinition, RoleListResponse, Roles } from './resources/roles';
 import {
   Admin,
   AdminGetFilestoresInfoResponse,
@@ -814,6 +815,7 @@ export class LlamaCloudAdmin {
   static toFile = Uploads.toFile;
 
   organizations: API.Organizations = new API.Organizations(this);
+  roles: API.Roles = new API.Roles(this);
   projects: API.Projects = new API.Projects(this);
   invites: API.Invites = new API.Invites(this);
   apiKeys: API.APIKeys = new API.APIKeys(this);
@@ -822,6 +824,7 @@ export class LlamaCloudAdmin {
 }
 
 LlamaCloudAdmin.Organizations = Organizations;
+LlamaCloudAdmin.Roles = Roles;
 LlamaCloudAdmin.Projects = Projects;
 LlamaCloudAdmin.Invites = Invites;
 LlamaCloudAdmin.APIKeys = APIKeys;
@@ -856,6 +859,8 @@ export declare namespace LlamaCloudAdmin {
     type OrganizationListParams as OrganizationListParams,
     type OrganizationGetUsageParams as OrganizationGetUsageParams,
   };
+
+  export { Roles as Roles, type RoleDefinition as RoleDefinition, type RoleListResponse as RoleListResponse };
 
   export {
     Projects as Projects,
