@@ -40,6 +40,7 @@ export {
   type UserAddToProjectParams,
   type UserAssignRoleParams,
   type UserListProjectsParams,
+  type UserQueryProjectsParams,
   type UserRemoveFromProjectParams,
   type UserSetAccessParams,
 } from './users';
