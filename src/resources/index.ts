@@ -55,3 +55,4 @@ export {
   type QuotaManagementDeleteParams,
   type QuotaConfigurationsPaginatedPageNumber,
 } from './quota-management';
+export { Roles, type RoleDefinition, type RoleListResponse } from './roles';
