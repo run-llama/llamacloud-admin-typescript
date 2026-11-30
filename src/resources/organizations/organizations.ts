@@ -29,6 +29,7 @@ import {
   UserListMembersResponse,
   UserListProjectsParams,
   UserListProjectsResponse,
+  UserQueryProjectsParams,
   UserRemoveFromProjectParams,
   UserRemoveFromProjectResponse,
   UserSetAccessParams,
@@ -613,6 +614,7 @@ export declare namespace Organizations {
     type UserAddToProjectParams as UserAddToProjectParams,
     type UserAssignRoleParams as UserAssignRoleParams,
     type UserListProjectsParams as UserListProjectsParams,
+    type UserQueryProjectsParams as UserQueryProjectsParams,
     type UserRemoveFromProjectParams as UserRemoveFromProjectParams,
     type UserSetAccessParams as UserSetAccessParams,
   };

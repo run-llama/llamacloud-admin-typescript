@@ -1,9 +1,12 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as ProjectsAPI from '../projects';
+import { ProjectsPaginatedCursor } from '../projects';
 import * as GrantsAPI from './grants';
 import * as OrganizationsAPI from './organizations';
 import { APIPromise } from '../../core/api-promise';
+import { PagePromise, PaginatedCursor, type PaginatedCursorParams } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
@@ -116,7 +119,8 @@ export class Users extends APIResource {
    *
    * Deprecated: use
    * `GET /api/v2/organizations/{organization_id}/users/{user_id}/projects`, which is
-   * paginated.
+   * paginated, requires org admin and rejects project-scoped API keys, where this
+   * route admits any member. To list your own projects, use `GET /api/v2/projects`.
    *
    * @deprecated
    */
@@ -127,6 +131,38 @@ export class Users extends APIResource {
   ): APIPromise<UserListProjectsResponse> {
     const { organization_id } = params;
     return this._client.get(path`/api/v1/organizations/${organization_id}/users/${userID}/projects`, options);
+  }
+
+  /**
+   * List the projects a member of this organization can reach, newest first.
+   *
+   * Requires org admin, and rejects project-scoped API keys. To list your own
+   * projects, use `GET /api/v2/projects`.
+   *
+   * @example
+   * ```ts
+   * // Automatically fetches more pages as needed.
+   * for await (const project of client.organizations.users.queryProjects(
+   *   'user_id',
+   *   {
+   *     organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *   },
+   * )) {
+   *   // ...
+   * }
+   * ```
+   */
+  queryProjects(
+    userID: string,
+    params: UserQueryProjectsParams,
+    options?: RequestOptions,
+  ): PagePromise<ProjectsPaginatedCursor, ProjectsAPI.Project> {
+    const { organization_id, ...query } = params;
+    return this._client.getAPIList(
+      path`/api/v2/organizations/${organization_id}/users/${userID}/projects`,
+      PaginatedCursor<ProjectsAPI.Project>,
+      { query, ...options },
+    );
   }
 
   /**
@@ -321,6 +357,24 @@ export interface UserListProjectsParams {
   organization_id: string;
 }
 
+export interface UserQueryProjectsParams extends PaginatedCursorParams {
+  /**
+   * Path param
+   */
+  organization_id: string;
+
+  /**
+   * Query param: Return `total_size`, a count of every row matching the filter. It
+   * is a second query on every page, so it is off unless asked for.
+   */
+  include_total?: boolean;
+
+  /**
+   * Query param: Filter by an exact project name.
+   */
+  name?: string | null;
+}
+
 export interface UserRemoveFromProjectParams {
   organization_id: string;
 
@@ -375,7 +429,10 @@ export declare namespace Users {
     type UserAddToProjectParams as UserAddToProjectParams,
     type UserAssignRoleParams as UserAssignRoleParams,
     type UserListProjectsParams as UserListProjectsParams,
+    type UserQueryProjectsParams as UserQueryProjectsParams,
     type UserRemoveFromProjectParams as UserRemoveFromProjectParams,
     type UserSetAccessParams as UserSetAccessParams,
   };
 }
+
+export { type ProjectsPaginatedCursor };

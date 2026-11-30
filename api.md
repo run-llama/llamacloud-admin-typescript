@@ -36,6 +36,7 @@ Methods:
 - <code title="put /api/v1/organizations/{organization_id}/users/roles">client.organizations.users.<a href="./src/resources/organizations/users.ts">assignRole</a>(organizationID, { ...params }) -> UserOrganizationRole</code>
 - <code title="get /api/v1/organizations/{organization_id}/users">client.organizations.users.<a href="./src/resources/organizations/users.ts">listMembers</a>(organizationID) -> UserListMembersResponse</code>
 - <code title="get /api/v1/organizations/{organization_id}/users/{user_id}/projects">client.organizations.users.<a href="./src/resources/organizations/users.ts">listProjects</a>(userID, { ...params }) -> UserListProjectsResponse</code>
+- <code title="get /api/v2/organizations/{organization_id}/users/{user_id}/projects">client.organizations.users.<a href="./src/resources/organizations/users.ts">queryProjects</a>(userID, { ...params }) -> ProjectsPaginatedCursor</code>
 - <code title="delete /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}">client.organizations.users.<a href="./src/resources/organizations/users.ts">removeFromProject</a>(projectID, { ...params }) -> unknown</code>
 - <code title="put /api/v2/organizations/{organization_id}/users/{user_id}/access">client.organizations.users.<a href="./src/resources/organizations/users.ts">setAccess</a>(userID, { ...params }) -> MemberAccess</code>
 
