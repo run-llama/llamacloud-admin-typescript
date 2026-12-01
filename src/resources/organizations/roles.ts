@@ -13,7 +13,7 @@ export class Roles extends APIResource {
    * Deprecated: use `GET /api/v2/roles`, which names each role per scope with its
    * permissions. Grants take role names, so no role id is needed.
    *
-   * @deprecated
+   * @deprecated Use the top-level `client.roles.list()`; grants take role names, so no role id is needed
    */
   list(organizationID: string, options?: RequestOptions): APIPromise<RoleListResponse> {
     return this._client.get(path`/api/v1/organizations/${organizationID}/roles`, options);
