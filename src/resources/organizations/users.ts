@@ -65,7 +65,7 @@ export class Users extends APIResource {
    * that grant with `PUT …/grants/{grant_id}`), 404 for someone not yet in the
    * organization (add them first), and 400 for your own access.
    *
-   * @deprecated
+   * @deprecated Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)
    */
   addToProject(
     userID: string,
@@ -91,7 +91,7 @@ export class Users extends APIResource {
    * and `viewer_v2`, and return 404 for someone with no access to the organization
    * yet (add them first).
    *
-   * @deprecated
+   * @deprecated Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included
    */
   assignRole(
     organizationID: string,
@@ -122,7 +122,7 @@ export class Users extends APIResource {
    * paginated, requires org admin and rejects project-scoped API keys, where this
    * route admits any member. To list your own projects, use `GET /api/v2/projects`.
    *
-   * @deprecated
+   * @deprecated Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`
    */
   listProjects(
     userID: string,
@@ -173,7 +173,7 @@ export class Users extends APIResource {
    * then `DELETE …/grants/{grant_id}`. Deleting a member's last grant returns 409
    * (remove the member instead), and your own grant returns 400.
    *
-   * @deprecated
+   * @deprecated Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)
    */
   removeFromProject(
     projectID: string,
