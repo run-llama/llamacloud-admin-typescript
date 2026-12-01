@@ -29,6 +29,7 @@ import {
   UserListMembersResponse,
   UserListProjectsParams,
   UserListProjectsResponse,
+  UserQueryProjectsParams,
   UserRemoveFromProjectParams,
   UserRemoveFromProjectResponse,
   UserSetAccessParams,
@@ -132,8 +133,9 @@ export class Organizations extends APIResource {
 
   /**
    * Get usage for a specific organization. Pass `include=offers` to also compute
-   * upgrade-offer eligibility, and `include=payment_failures` to also list the
-   * plan's newest active payment failures.
+   * upgrade-offer eligibility, `include=payment_failures` to also list the plan's
+   * newest active payment failures, and `include=user_counts` to also compute the
+   * organization's seat count.
    *
    * @example
    * ```ts
@@ -497,6 +499,10 @@ export namespace UsageAndPlan {
      */
     pro_upgrade_offer_eligible?: boolean;
 
+    /**
+     * Distinct users and pending invites with access to the organization. Only
+     * computed when requested with include=user_counts.
+     */
     total_users?: number;
   }
 
@@ -579,7 +585,7 @@ export interface OrganizationListParams extends PaginatedCursorParams {
 export interface OrganizationGetUsageParams {
   get_current_invoice_total?: boolean;
 
-  include?: Array<'offers' | 'payment_failures'>;
+  include?: Array<'offers' | 'payment_failures' | 'user_counts'>;
 }
 
 Organizations.Users = Users;
@@ -613,6 +619,7 @@ export declare namespace Organizations {
     type UserAddToProjectParams as UserAddToProjectParams,
     type UserAssignRoleParams as UserAssignRoleParams,
     type UserListProjectsParams as UserListProjectsParams,
+    type UserQueryProjectsParams as UserQueryProjectsParams,
     type UserRemoveFromProjectParams as UserRemoveFromProjectParams,
     type UserSetAccessParams as UserSetAccessParams,
   };

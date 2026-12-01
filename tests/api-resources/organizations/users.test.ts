@@ -141,6 +141,31 @@ describe('resource users', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('queryProjects: only required params', async () => {
+    const responsePromise = client.organizations.users.queryProjects('user_id', {
+      organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('queryProjects: required and optional params', async () => {
+    const response = await client.organizations.users.queryProjects('user_id', {
+      organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      include_total: true,
+      name: 'name',
+      page_size: 1,
+      page_token: 'page_token',
+    });
+  });
+
+  // Mock server tests are disabled
   test.skip('removeFromProject: only required params', async () => {
     const responsePromise = client.organizations.users.removeFromProject(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
