@@ -52,8 +52,8 @@ export class APIKeys extends APIResource {
    *
    * Revoking a project key takes access away from everyone using it, so it needs
    * key-management permission on that project. Your own unscoped keys need only that
-   * you own them. A project-scoped key revokes only within its own project, unscoped
-   * keys included.
+   * you own them, except that an API key with a role revokes only itself. A
+   * project-scoped key revokes only within its own project, unscoped keys included.
    *
    * @example
    * ```ts
