@@ -94,6 +94,11 @@ export interface Project {
   created_at?: string | null;
 
   /**
+   * Caller-assigned external tenant ID, unique within the organization.
+   */
+  external_id?: string | null;
+
+  /**
    * Whether this project is the default project for its organization.
    */
   is_default?: boolean;
@@ -114,6 +119,11 @@ export interface ProjectCreateParams {
    * Body param: The project's display name.
    */
   name: string;
+
+  /**
+   * Body param: Caller-assigned external tenant ID, unique within the organization.
+   */
+  external_id?: string | null;
 }
 
 export interface ProjectUpdateParams {
@@ -126,9 +136,17 @@ export interface ProjectUpdateParams {
    * Query param
    */
   organization_id?: string | null;
+
+  /**
+   * Body param: Caller-assigned external tenant ID. Omit to leave unchanged; null
+   * clears it.
+   */
+  external_id?: string | null;
 }
 
 export interface ProjectListParams extends PaginatedCursorParams {
+  external_id?: string | null;
+
   name?: string | null;
 
   organization_id?: string | null;

@@ -28,6 +28,7 @@ describe('resource projects', () => {
     const response = await client.projects.create({
       organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       name: 'x',
+      external_id: 'external_id',
     });
   });
 
@@ -48,6 +49,7 @@ describe('resource projects', () => {
     const response = await client.projects.update('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       name: 'x',
       organization_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      external_id: 'external_id',
     });
   });
 
@@ -69,6 +71,7 @@ describe('resource projects', () => {
     await expect(
       client.projects.list(
         {
+          external_id: 'external_id',
           name: 'name',
           organization_id: 'organization_id',
           page_size: 1,
