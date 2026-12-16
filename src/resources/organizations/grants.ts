@@ -12,7 +12,8 @@ export class Grants extends APIResource {
    * Grant a member a role on the organization or one of its projects.
    *
    * Returns 409 when the member already holds a role at that scope; change that
-   * grant instead.
+   * grant instead. Needs the `admin` role on the organization: other members get
+   * 404, as if it didn't exist, and a project-scoped API key gets 403.
    *
    * @example
    * ```ts
@@ -28,6 +29,9 @@ export class Grants extends APIResource {
 
   /**
    * Change the role a grant holds.
+   *
+   * Needs the `admin` role on the organization: other members get 404, as if it
+   * didn't exist, and a project-scoped API key gets 403.
    *
    * @example
    * ```ts
@@ -80,7 +84,8 @@ export class Grants extends APIResource {
    * Delete a grant.
    *
    * Returns 409 when it is the member's last grant in the organization; remove the
-   * member instead.
+   * member instead. Needs the `admin` role on the organization: other members get
+   * 404, as if it didn't exist, and a project-scoped API key gets 403.
    *
    * @example
    * ```ts
@@ -241,8 +246,8 @@ export interface GrantListParams extends PaginatedCursorParams {
   email?: string | null;
 
   /**
-   * Return `total_size`, a count of every row matching the filter. It is a second
-   * query on every page, so it is off unless asked for.
+   * Include `total_size`, the count of matching items. Adds latency, so leave it off
+   * unless you need it.
    */
   include_total?: boolean;
 

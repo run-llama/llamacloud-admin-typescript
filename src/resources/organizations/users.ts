@@ -193,7 +193,8 @@ export class Users extends APIResource {
    * now.
    *
    * The changes apply together or not at all. Returns the member's grants
-   * afterwards.
+   * afterwards. Needs the `admin` role on the organization: other members get 404,
+   * as if it didn't exist, and a project-scoped API key gets 403.
    *
    * @example
    * ```ts
@@ -217,7 +218,7 @@ export class Users extends APIResource {
  */
 export interface MemberAccess {
   /**
-   * The member's grants, newest first.
+   * The member's grants, newest first: one per role in the request, so at most 1001.
    */
   grants: Array<GrantsAPI.Grant>;
 
@@ -365,8 +366,8 @@ export interface UserQueryProjectsParams extends PaginatedCursorParams {
   organization_id: string;
 
   /**
-   * Query param: Return `total_size`, a count of every row matching the filter. It
-   * is a second query on every page, so it is off unless asked for.
+   * Query param: Include `total_size`, the count of matching items. Adds latency, so
+   * leave it off unless you need it.
    */
   include_total?: boolean;
 
