@@ -277,6 +277,13 @@ export interface UsageAndPlan {
 
 export namespace UsageAndPlan {
   export interface Plan {
+    /**
+     * Whether this plan tier may access the organization Statistics dashboard. Mirrors
+     * the backend statistics_plans() allow-list so the frontend does not duplicate the
+     * plan set.
+     */
+    can_view_statistics: boolean;
+
     limits: Plan.Limits;
 
     name:
