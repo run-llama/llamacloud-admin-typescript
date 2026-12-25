@@ -334,6 +334,12 @@ export namespace UsageAndPlan {
     failure_count?: number;
 
     /**
+     * Whether credit packs and auto-reloads that this organization buys now cost the
+     * applicable sales tax on top of credit_pack_rate_usd_cents_per_1k.
+     */
+    is_credit_pack_tax_added?: boolean;
+
+    /**
      * Whether the organization's plan failed to load; if so, the other fields hold the
      * default plan.
      */
