@@ -443,6 +443,12 @@ export namespace UsageAndPlan {
        * The Stripe invoice whose payment failed. Null when the record has none.
        */
       invoice_id?: string | null;
+
+      /**
+       * What the invoice bills: usage past the credit balance (`overage`), the plan's
+       * fee (`subscription`), or `unknown` when the record doesn't say.
+       */
+      invoice_type?: 'overage' | 'subscription' | 'unknown';
     }
 
     export interface RecurringCredit {
